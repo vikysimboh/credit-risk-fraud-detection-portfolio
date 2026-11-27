@@ -1,0 +1,11 @@
+# Dataset mentah & hasil olahan besar — jangan pernah masuk repo (publik)
+data/raw/
+data/clean/*.csv
+data/clean/*.db
+*.csv
+*.parquet
+# Kredensial
+.kaggle/
+kaggle.json
+.env
+__pycache__/
