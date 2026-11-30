@@ -1,0 +1,102 @@
+{
+  "personal_status": {
+    "reference_group": "A93",
+    "groups": [
+      {
+        "group": "A91",
+        "label": "male, divorced/separated",
+        "n": 9,
+        "base_default_rate": 0.3333,
+        "selection_rate": 0.5556,
+        "tpr": 1.0,
+        "fpr": 0.3333,
+        "precision": 0.6,
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "tn": 4,
+        "parity_ratio_vs_largest": 1.2855
+      },
+      {
+        "group": "A92",
+        "label": "female, divorced/separated/married",
+        "n": 61,
+        "base_default_rate": 0.3279,
+        "selection_rate": 0.4754,
+        "tpr": 0.85,
+        "fpr": 0.2927,
+        "precision": 0.5862,
+        "tp": 17,
+        "fp": 12,
+        "fn": 3,
+        "tn": 29,
+        "parity_ratio_vs_largest": 1.1
+      },
+      {
+        "group": "A93",
+        "label": "male, single",
+        "n": 118,
+        "base_default_rate": 0.2881,
+        "selection_rate": 0.4322,
+        "tpr": 0.7941,
+        "fpr": 0.2857,
+        "precision": 0.5294,
+        "tp": 27,
+        "fp": 24,
+        "fn": 7,
+        "tn": 60,
+        "parity_ratio_vs_largest": 1.0
+      },
+      {
+        "group": "A94",
+        "label": "male, married/widowed",
+        "n": 12,
+        "base_default_rate": 0.25,
+        "selection_rate": 0.25,
+        "tpr": 0.6667,
+        "fpr": 0.1111,
+        "precision": 0.6667,
+        "tp": 2,
+        "fp": 1,
+        "fn": 1,
+        "tn": 8,
+        "parity_ratio_vs_largest": 0.5784
+      }
+    ]
+  },
+  "foreign_worker": {
+    "reference_group": "A201",
+    "groups": [
+      {
+        "group": "A201",
+        "label": "foreign worker: yes",
+        "n": 194,
+        "base_default_rate": 0.3041,
+        "selection_rate": 0.4433,
+        "tpr": 0.8136,
+        "fpr": 0.2815,
+        "precision": 0.5581,
+        "tp": 48,
+        "fp": 38,
+        "fn": 11,
+        "tn": 97,
+        "parity_ratio_vs_largest": 1.0
+      },
+      {
+        "group": "A202",
+        "label": "foreign worker: no",
+        "n": 6,
+        "base_default_rate": 0.1667,
+        "selection_rate": 0.3333,
+        "tpr": 1.0,
+        "fpr": 0.2,
+        "precision": 0.5,
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "tn": 4,
+        "parity_ratio_vs_largest": 0.7519
+      }
+    ]
+  }
+}
