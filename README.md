@@ -5,7 +5,7 @@ Tiga dataset nyata, dibersihkan dan dianalisis sendiri, dengan model credit
 scoring, deteksi fraud, dan uji fairness. Target: **bangun skill dulu, tanpa
 target kerja spesifik** — target kerja ditentukan setelah Minggu 4.
 
-- Dashboard interaktif: https://muse.ai/s/dashboard-risiko-kredit-dan-fraud-xzxz6xdxi2kexycv/FSjST_ruB3j451ZjwxHJdLPjVPHdeFnXKg04pwdOwEc
+- Dashboard interaktif: https://vikysimboh.github.io/credit-risk-fraud-detection-portfolio/
 - Repo GitHub: https://github.com/vikysimboh/credit-risk-fraud-detection-portfolio
 
 > Semua angka di bawah ini dihitung dari dataset asli (Minggu 1–4, Nov 2026),

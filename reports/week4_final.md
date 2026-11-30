@@ -3,7 +3,7 @@
 Portofolio Data Analis Viky Harpen Simboh. Selesai Minggu 1–4, 30 Nov 2026.
 Semua angka dihitung dari dataset asli — bukan template.
 
-- Dashboard: https://muse.ai/s/dashboard-risiko-kredit-dan-fraud-xzxz6xdxi2kexycv/FSjST_ruB3j451ZjwxHJdLPjVPHdeFnXKg04pwdOwEc
+- Dashboard: https://vikysimboh.github.io/credit-risk-fraud-detection-portfolio/
 - Repo: https://github.com/vikysimboh/credit-risk-fraud-detection-portfolio
 - Laporan per minggu: `cleaning_summary.md` (M1), `week2_eda.md` (M2),
   `week3_modelling.md` + `week3_metrics.json` (M3),
