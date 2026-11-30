@@ -454,12 +454,76 @@
       font-size: 0.84rem;
       color: var(--text-secondary);
     }
+
+    /* TOMBOL PENGALIH TEMA */
+    header.hero {
+      position: relative;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* MODE TERANG */
+    [data-theme="light"] {
+      --bg-base: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-card: #f8fafc;
+      --bg-card-hover: #e2e8f0;
+      --border-subtle: rgba(15, 23, 42, 0.14);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+    }
+
+    [data-theme="light"] header.hero {
+      background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+    }
+
+    [data-theme="light"] .pill {
+      background: rgba(241, 245, 249, 0.9);
+    }
+
+    [data-theme="light"] nav.pillar-nav {
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    [data-theme="light"] nav.pillar-nav button:hover {
+      background: rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="light"] th {
+      background: rgba(241, 245, 249, 0.6);
+    }
+
+    [data-theme="light"] .mini-box {
+      background: rgba(241, 245, 249, 0.8);
+    }
+
+    [data-theme="light"] code {
+      background: rgba(241, 245, 249, 0.9);
+    }
+
+    [data-theme="light"] .bar-track {
+      background: rgba(15, 23, 42, 0.08);
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <!-- HEADER -->
     <header class="hero">
+      <button id="theme-toggle" class="theme-toggle" type="button">Mode Terang</button>
       <div class="badge-verified">✓ Angka Asli • Hasil Modelling & Audit Fairness Terverifikasi</div>
       <h1>Dashboard Risiko Kredit & Deteksi Fraud</h1>
       <p class="lead">
@@ -655,6 +719,9 @@
               </tr>
             </tbody>
           </table>
+          <h4 style="font-size: 0.98rem; margin: 1.1rem 0 0.4rem;">Default per Grade — Monoton terhadap Risiko</h4>
+          <p class="panel-subtitle" style="margin-bottom: 0.9rem;">Default rate dan ukuran sampel (n) per grade pada 1.345.350 pinjaman resolved (default = Charged Off + Default). Grade A paling aman, G paling berisiko.</p>
+          <div id="grade-bars"></div>
           <p class="footnote">
             Catatan: ROC-AUC lebih rendah dibanding German Credit karena fitur internal <code>grade</code> dan suku bunga Lending Club sudah menyerap sebagian besar varians risiko nasabah.
           </p>
@@ -901,7 +968,34 @@
       )
       .join("");
 
-    // 3. Simulator Kapasitas Alert Fraud
+    // 3. Render Grafik Default per Grade (Lending Club, resolved N = 1.345.350)
+    const gradeData = [
+      { code: "A", label: "Grade A", rate: 6.04, n: 235095, cls: "fill-emerald" },
+      { code: "B", label: "Grade B", rate: 13.39, n: 392748, cls: "fill-emerald" },
+      { code: "C", label: "Grade C", rate: 22.44, n: 381694, cls: "fill-blue" },
+      { code: "D", label: "Grade D", rate: 30.39, n: 200966, cls: "fill-amber" },
+      { code: "E", label: "Grade E", rate: 38.48, n: 93656, cls: "fill-amber" },
+      { code: "F", label: "Grade F", rate: 45.20, n: 32059, cls: "fill-rose" },
+      { code: "G", label: "Grade G", rate: 49.93, n: 9132, cls: "fill-rose" }
+    ];
+
+    const gradeContainer = document.getElementById("grade-bars");
+    gradeContainer.innerHTML = gradeData
+      .map(
+        (d) => `
+      <div class="bar-row" title="Grade ${d.code}: ${d.rate}% default dari ${d.n.toLocaleString("id-ID")} pinjaman resolved">
+        <div class="bar-meta">
+          <span><strong>${d.label}</strong> <span style="color:var(--text-muted)">(n = ${d.n.toLocaleString("id-ID")})</span></span>
+          <span><strong>${d.rate.toFixed(2).replace(".", ",")}%</strong></span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill ${d.cls}" style="width: ${(d.rate / 55) * 100}%"></div>
+        </div>
+      </div>`
+      )
+      .join("");
+
+    // 4. Simulator Kapasitas Alert Fraud
     const simStates = {
       "0.10": {
         alerts: "±218",
@@ -938,6 +1032,21 @@
         document.getElementById("sim-recall-note").textContent = state.recallNote;
         document.getElementById("sim-explanation").textContent = state.desc;
       });
+    });
+
+    // 5. Pengalih Mode Terang / Gelap (pilihan tersimpan di browser)
+    const themeBtn = document.getElementById("theme-toggle");
+    const savedTheme = localStorage.getItem("dashboard-theme");
+    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+    function syncThemeLabel() {
+      themeBtn.textContent = document.documentElement.getAttribute("data-theme") === "light" ? "Mode Gelap" : "Mode Terang";
+    }
+    syncThemeLabel();
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("dashboard-theme", next);
+      syncThemeLabel();
     });
   </script>
 </body>
