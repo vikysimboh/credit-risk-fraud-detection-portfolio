@@ -51,8 +51,8 @@ h1 span{color:var(--teal)}
 .card h3{margin:0;font-size:16px} .card h3+p{margin:6px 0 0;color:var(--muted);font-size:13.5px}
 .cardhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .pill{font-size:11px;font-weight:700;letter-spacing:.04em;padding:4px 8px;border-radius:999px;background:var(--teal-light);color:var(--teal);white-space:nowrap}
-.bar-row{display:grid;grid-template-columns:170px 1fr 56px;gap:10px;align-items:center;margin-top:12px;font-size:13px}
-@media(max-width:520px){.bar-row{grid-template-columns:118px 1fr 52px}}
+.bar-row{display:grid;grid-template-columns:170px 1fr 108px;gap:10px;align-items:center;margin-top:12px;font-size:13px}
+@media(max-width:520px){.bar-row{grid-template-columns:104px 1fr 92px}}
 .bar{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden}.bar b{display:block;height:100%;border-radius:999px}
 table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
 th{text-align:left;color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:10px 8px;border-bottom:1px solid var(--border)}
@@ -90,6 +90,28 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid va
 @media(prefers-color-scheme:dark){.segbtn.active{background:var(--teal);color:#04201B;border-color:var(--teal)}}
 ul.tight{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
 ul.tight li{margin-top:6px}
+/* ===== Komponen revisi audit (semua warna dari variabel tema — aman di mode terang & gelap) ===== */
+.kpi-executive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+@media(max-width:900px){.kpi-executive-grid{grid-template-columns:1fr}}
+.kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.kpi-tag{font-size:11px;letter-spacing:.06em;font-weight:700;color:var(--teal);text-transform:uppercase}
+.kpi-card h3{margin:6px 0 0;font-size:17px}
+.kpi-main-stat{font-size:13.5px;color:var(--muted);margin-top:10px}
+.kpi-main-stat strong{display:block;font-size:28px;line-height:1.1;font-family:"IBM Plex Mono",monospace;color:var(--text);margin-top:2px}
+.kpi-sub{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.decision-callout{background:var(--teal-light);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:14px;text-align:left}
+.decision-callout p{margin:6px 0 0;font-size:13.5px}
+.decision-callout code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--surface2);padding:1px 5px;border-radius:6px}
+.bar-list{margin-top:2px}
+.ck-row{margin-top:14px}
+.ck-meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:13px}
+.ck-meta .ck-val{font-family:"IBM Plex Mono",monospace;font-weight:700;white-space:nowrap}
+.sample-badge{color:var(--muted);font-weight:400;font-size:12px}
+.ck-track{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-top:5px}
+.ck-fill{height:100%;border-radius:999px;transition:width .4s ease}
+.risk-high{background:var(--red)} .risk-med{background:var(--amber)} .risk-low{background:#3B82F6} .risk-safe{background:var(--teal)}
+.barn{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.table-footnote{font-size:12.5px;color:var(--muted);margin-top:10px}
 </style>
 </head>
 <body>
@@ -114,24 +136,39 @@ ul.tight li{margin-top:6px}
       <button class="tab" data-tab="fraud">2 — Deteksi Fraud</button>
       <button class="tab" data-tab="fairness">3 — Fairness &amp; Metodologi</button>
     </nav>
+
+    <!-- RINGKASAN EKSEKUTIF 3 DATASET (satu kartu per dataset) -->
+    <section class="kpi-executive-grid" aria-label="Ringkasan Dataset & Model Utama">
+      <div class="kpi-card">
+        <span class="kpi-tag">01 • Credit Scoring (SME/Retail)</span>
+        <h3>German Credit (UCI)</h3>
+        <div class="kpi-main-stat">ROC-AUC <strong>0,8099</strong></div>
+        <p class="kpi-sub">1.000 nasabah (30,0% default) • Logistic Regression • Cost 5:1 minimum = <strong>94</strong> @ cut-off 0,50</p>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-tag">02 • Large-Scale Validation</span>
+        <h3>Lending Club (2007–2018)</h3>
+        <div class="kpi-main-stat">Default Rate <strong>19,96%</strong></div>
+        <p class="kpi-sub">1.345.350 pinjaman resolved • HGB ROC-AUC <strong>0,7107</strong> (sampel 200rb; fitur mencakup grade + int_rate, sub_grade dikeluarkan)</p>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-tag">03 • Anomaly &amp; Fraud</span>
+        <h3>Credit Card Fraud (ULB)</h3>
+        <div class="kpi-main-stat">PR-AUC <strong>0,8005</strong></div>
+        <p class="kpi-sub">283.726 transaksi pasca-dedup (0,167% fraud) • Random Forest • Precision <strong>0,99</strong> @ ±172 alert/hari</p>
+      </div>
+    </section>
   </header>
 
   <!-- ================= HALAMAN 1: RISIKO KREDIT ================= -->
   <section id="kredit" class="panel active">
-    <div class="kpis">
-      <div class="kpi"><label>German Credit — Nasabah</label><strong>1.000</strong><p><em>300 default</em> • default rate 30,0%</p></div>
-      <div class="kpi"><label>Model Terbaik — ROC-AUC</label><strong>0,8099</strong><p>Logistic Regression • precision 0,56 • recall 0,82</p></div>
-      <div class="kpi"><label>Cost 5:1 @ Threshold 0,50</label><strong>94</strong><p>Titik biaya minimum — sekaligus cut-off terpilih</p></div>
-      <div class="kpi"><label>Lending Club — Default Rate</label><strong>19,96%</strong><p>Dari 1.345.350 pinjaman resolved</p></div>
-    </div>
-
-    <div class="card" style="margin-top:12px">
+    <div class="card">
       <div class="cardhead"><div><h3>Perbandingan Model — German Credit</h3><p>Tiga model dilatih pada split yang sama (stratified 80/20). Logistic Regression menang bukan hanya di ROC-AUC, tapi juga jauh lebih hemat pada cost matrix UCI 5:1 — false negative dihargai 5× false positive.</p></div><span class="pill">TEST SET</span></div>
       <div style="overflow-x:auto">
       <table><thead><tr><th>Model</th><th>ROC-AUC</th><th>PR-AUC</th><th>Precision</th><th>Recall</th><th>Cost 5:1</th></tr></thead><tbody>
-        <tr class="best"><td><b>Logistic Regression</b> <span class="tag tag-green">TERBAIK</span></td><td class="score">0,8099</td><td>—</td><td class="score">0,56</td><td class="score">0,82</td><td class="score">94</td></tr>
-        <tr><td><b>Random Forest</b></td><td class="score">0,8003</td><td class="score">0,6712</td><td>—</td><td>—</td><td class="score">185</td></tr>
-        <tr><td><b>HistGradientBoosting</b></td><td class="score">0,7776</td><td>—</td><td>—</td><td>—</td><td class="score">176</td></tr>
+        <tr class="best"><td><b>Logistic Regression</b> <span class="tag tag-green">TERBAIK</span></td><td class="score">0,8099</td><td class="score">0,6545</td><td class="score">0,56</td><td class="score">0,82</td><td class="score">94</td></tr>
+        <tr><td><b>Random Forest</b></td><td class="score">0,8003</td><td class="score">0,6712</td><td class="score">0,71</td><td class="score">0,42</td><td class="score">185</td></tr>
+        <tr><td><b>HistGradientBoosting</b></td><td class="score">0,7776</td><td class="score">0,6068</td><td class="score">0,54</td><td class="score">0,50</td><td class="score">176</td></tr>
       </tbody></table>
       </div>
       <p class="small" style="margin-top:10px">Random Forest cost-nya hampir 2× lipat Logistic Regression (185 vs 94) meski ROC-AUC-nya berdekatan — dalam credit scoring, model yang “sedikit lebih pintar” tapi melewatkan lebih banyak default justru lebih mahal.</p>
@@ -145,12 +182,15 @@ ul.tight li{margin-top:6px}
           <div class="simbox"><span class="small">Cut-off biaya minimum (cost 5:1)</span><br><strong>0,50</strong><p class="small" style="margin:4px 0 0">Cost = 94, precision 0,56, recall 0,82 — threshold operasional yang dipilih.</p></div>
           <div class="simbox"><span class="small">Youden J maksimum</span><br><strong>0,55</strong><p class="small" style="margin:4px 0 0">Titik keseimbangan terbaik sensitivity vs specificity pada kurva ROC.</p></div>
         </div>
-        <p class="small" style="margin-top:12px">💡 Di interview: jelaskan cut-off sebagai keputusan bisnis (biaya kesalahan), bukan sekadar default 0,50 dari library.</p>
+        <div class="decision-callout">
+          <strong>📌 Implikasi Operasional &amp; Kalibrasi Cut-Off</strong>
+          <p>Pemilihan threshold <strong>0,50</strong> didasarkan pada minimisasi total biaya kesalahan (<em>Cost Matrix UCI 5:1</em>, meloloskan nasabah default 5× lebih mahal daripada menolak nasabah baik), bukan nilai default library. Karena model dilatih dengan pembobotan kelas seimbang (<code>class_weight="balanced"</code>), titik biaya minimum dan indeks Youden J (<strong>0,55</strong>) bertemu di area probabilitas yang stabil.</p>
+        </div>
       </div>
       <div class="card">
         <h3>Sinyal Terkuat: Status Rekening Giro (checking_status)</h3>
-        <p>Default rate per kategori saldo giro — temuan EDA paling menentukan di German Credit.</p>
-        <div id="barsChecking"></div>
+        <p>Persentase default beserta jumlah sampel nasabah (n) per kategori saldo giro pada German Credit (N = 1.000) — temuan EDA paling menentukan. Arahkan kursor ke bar untuk detailnya.</p>
+        <div id="checking-status-bars" class="bar-list"></div>
         <p class="small" style="margin-top:10px">Pola yang tidak intuitif tapi nyata: nasabah <b>tanpa rekening giro</b> justru paling rendah default-nya (11,7%), sedangkan saldo giro negatif adalah kelompok paling berisiko (49,3%).</p>
       </div>
     </div>
@@ -191,7 +231,7 @@ ul.tight li{margin-top:6px}
         <tr><td><b>Logistic Regression</b></td><td class="score">0,7062</td><td>Nyaris setara — selisih 0,0045</td></tr>
       </tbody></table>
       </div>
-      <p class="small" style="margin-top:10px">ROC-AUC lebih rendah daripada German bukan karena modelnya lebih buruk: grade dan suku bunga Lending Club sendiri sudah merangkum sebagian besar risiko, jadi ruang perbaikan model memang lebih sempit.</p>
+      <p class="small" style="margin-top:10px">ROC-AUC lebih rendah daripada German bukan karena modelnya lebih buruk: grade dan suku bunga Lending Club sendiri sudah merangkum sebagian besar risiko, jadi ruang perbaikan model memang lebih sempit. Sebagai catatan fitur: model Lending Club ini <b>memakai grade dan int_rate</b> sebagai fitur; yang dikeluarkan hanya sub_grade.</p>
     </div>
   </section>
 
@@ -208,9 +248,9 @@ ul.tight li{margin-top:6px}
       <div class="cardhead"><div><h3>Perbandingan Model — Credit Card Fraud</h3><p>Metrik utama adalah PR-AUC, bukan ROC-AUC: dengan fraud hanya 0,167%, ROC-AUC mudah terlihat tinggi padahal precision-nya runtuh. Split dilakukan <b>setelah</b> dedup agar duplikat tidak bocor ke train/test.</p></div><span class="pill">TEST SET • PASCA-DEDUP</span></div>
       <div style="overflow-x:auto">
       <table><thead><tr><th>Model</th><th>ROC-AUC</th><th>PR-AUC</th><th>Precision @0,50</th><th>Recall @0,50</th></tr></thead><tbody>
-        <tr class="best"><td><b>Random Forest</b> <span class="tag tag-green">TERBAIK</span></td><td>—</td><td class="score">0,8005</td><td class="score">0,99</td><td class="score">0,72</td></tr>
-        <tr><td><b>HistGradientBoosting</b></td><td class="score">0,9694</td><td class="score">0,7304</td><td>—</td><td>—</td></tr>
-        <tr><td><b>Logistic Regression</b></td><td>—</td><td class="score">0,6719</td><td class="score">0,06</td><td>—</td></tr>
+        <tr class="best"><td><b>Random Forest</b> <span class="tag tag-green">TERBAIK</span></td><td class="score">0,9291</td><td class="score">0,8005</td><td class="score">0,99</td><td class="score">0,72</td></tr>
+        <tr><td><b>HistGradientBoosting</b></td><td class="score">0,9694</td><td class="score">0,7304</td><td class="score">0,36</td><td class="score">0,83</td></tr>
+        <tr><td><b>Logistic Regression</b></td><td class="score">0,9657</td><td class="score">0,6719</td><td class="score">0,06</td><td class="score">0,87</td></tr>
       </tbody></table>
       </div>
       <p class="small" style="margin-top:10px">Pelajaran utamanya ada di baris terakhir: PR-AUC Logistic Regression masih terlihat lumayan (0,6719), tetapi precision-nya hanya 0,06 — 94 dari 100 alert-nya salah. Di operasional fraud, itu berarti tim kebanjiran false positive dan modelnya tidak bisa dipakai, apa pun kata metrik agregatnya.</p>
@@ -267,13 +307,14 @@ ul.tight li{margin-top:6px}
       <p>Parity ratio = approval rate kelompok ÷ approval rate kelompok referensi. Nilai 1,00 berarti setara; makin jauh di bawah 1,00, makin besar ketimpangannya.</p>
       <div style="overflow-x:auto">
       <table><thead><tr><th>Kelompok</th><th>Atribut</th><th>n (test set)</th><th>Parity Ratio</th><th>Status</th></tr></thead><tbody>
-        <tr><td><b>A94</b> — male, married/widowed</td><td>personal_status</td><td class="score">12</td><td class="score">0,58</td><td><span class="tag tag-amber">PERLU DITINJAU</span></td></tr>
-        <tr><td><b>A93</b> — kelompok referensi</td><td>personal_status</td><td>—</td><td class="score">1,00</td><td><span class="tag tag-green">REFERENSI</span></td></tr>
-        <tr><td><b>A202</b> — bukan foreign worker</td><td>foreign_worker</td><td class="score">6</td><td class="score">0,75</td><td><span class="tag tag-amber">PERLU DITINJAU</span></td></tr>
-        <tr><td><b>A95</b> — female, single</td><td>personal_status</td><td class="score">0</td><td>—</td><td><span class="tag tag-red">TIDAK ADA DI DATASET</span></td></tr>
+        <tr><td><b>A93</b> — male, single</td><td>personal_status</td><td class="score">118</td><td class="score">1,00</td><td><span class="tag tag-green">REFERENSI</span></td></tr>
+        <tr><td><b>A94</b> — male, married/widowed</td><td>personal_status</td><td class="score">12</td><td class="score">0,58</td><td><span class="tag tag-amber">PERLU DITINJAU (n kecil)</span></td></tr>
+        <tr><td><b>A95</b> — female, single</td><td>personal_status</td><td class="score">0</td><td>—</td><td><span class="tag tag-red">TIDAK ADA DI DATASET UCI</span></td></tr>
+        <tr><td><b>A202</b> — bukan foreign worker</td><td>foreign_worker</td><td class="score">6</td><td class="score">0,75</td><td><span class="tag tag-amber">PERLU DITINJAU (n kecil)</span></td></tr>
       </tbody></table>
       </div>
       <p class="small" style="margin-top:10px">Dua kelompok berada di bawah parity 1,00 — A94 di 0,58 dan A202 di 0,75. Keduanya perlu ditinjau, tetapi keduanya juga bertumpu pada sampel sangat kecil (n=12 dan n=6). Kelompok A95 (female, single) bahkan tidak muncul sama sekali di dataset German Credit (0 baris), jadi fairness untuk kelompok itu tidak bisa dinilai dari data ini.</p>
+      <p class="table-footnote">Catatan: pada dataset historis UCI German Credit (1994), mayoritas populasi (~96,3%) berkode <b>A201</b> (foreign worker), sehingga kelompok <b>A202</b> memang hanya ~3,7% populasi — kecilnya n A202 di test set mencerminkan proporsi asli datasetnya, bukan kesalahan sampling.</p>
     </div>
 
     <div class="warn">
@@ -316,12 +357,46 @@ ul.tight li{margin-top:6px}
 var tabs=document.querySelectorAll('.tab'), panels=document.querySelectorAll('.panel');
 tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('active')});panels.forEach(function(p){p.classList.remove('active')});t.classList.add('active');document.getElementById(t.dataset.tab).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});});});
 
-function renderBars(id,data,color,max){
-  var el=document.getElementById(id); el.innerHTML='';
-  data.forEach(function(d){var w=Math.max(2,(d[1]/max)*100);var row=document.createElement('div');row.className='bar-row';row.innerHTML='<span>'+d[0]+'</span><div class="bar"><b style="width:'+w+'%;background:'+color+'"></b></div><b>'+d[1].toFixed(1).replace('.',',')+'%</b>';el.appendChild(row);});
+function renderBars(id,data,color,max,ns,dec){
+  var el=document.getElementById(id); if(!el) return; el.innerHTML='';
+  data.forEach(function(d,i){
+    var w=Math.max(2,(d[1]/max)*100);
+    var pct=d[1].toFixed(dec).replace('.',',')+'%';
+    var row=document.createElement('div'); row.className='bar-row';
+    if(ns&&ns[i]) row.title=d[0]+': '+pct+' default dari '+ns[i]+' pinjaman resolved';
+    row.innerHTML='<span>'+d[0]+'</span><div class="bar"><b style="width:'+w+'%;background:'+color+'"></b></div><span><b>'+pct+'</b>'+(ns&&ns[i]?'<span class="barn">n = '+ns[i]+'</span>':'')+'</span>';
+    el.appendChild(row);
+  });
 }
-renderBars('barsChecking',[['Saldo < 0 DM',49.3],['Saldo 0–200 DM',39.0],['Saldo ≥ 200 DM',22.2],['Tanpa rekening giro',11.7]],'#0E7C6B',55);
-renderBars('barsGrade',[['Grade A',6.04],['Grade B',13.39],['Grade C',22.44],['Grade D',30.38],['Grade E',38.48],['Grade F',45.20],['Grade G',49.93]],'#C2410C',55);
+renderBars('barsGrade',[['Grade A',6.04],['Grade B',13.39],['Grade C',22.44],['Grade D',30.38],['Grade E',38.48],['Grade F',45.20],['Grade G',49.93]],'#C2410C',55,['235.095','392.748','381.694','200.966','93.656','32.059','9.132'],2);
+
+// Bar chart interaktif checking_status — default rate + jumlah sampel (n) per kategori, German Credit N=1.000
+var checkingData=[
+  {code:'A11', label:'Saldo Giro Negatif (< 0 DM)', rate:49.3, n:274, risk:'high'},
+  {code:'A12', label:'Saldo Menengah (0–200 DM)', rate:39.0, n:269, risk:'med'},
+  {code:'A13', label:'Saldo Tinggi (≥ 200 DM)', rate:22.2, n:63, risk:'low'},
+  {code:'A14', label:'Tanpa Rekening Giro', rate:11.7, n:394, risk:'safe'}
+];
+var ckEl=document.getElementById('checking-status-bars');
+if(ckEl){
+  checkingData.forEach(function(item){
+    var pct=item.rate.toFixed(1).replace('.',',')+'%';
+    var row=document.createElement('div'); row.className='ck-row';
+    row.title='Kategori '+item.code+': '+pct+' default dari '+item.n+' nasabah';
+    var meta=document.createElement('div'); meta.className='ck-meta';
+    var left=document.createElement('span');
+    var strong=document.createElement('strong'); strong.textContent=item.code+' — '+item.label;
+    var badge=document.createElement('span'); badge.className='sample-badge'; badge.textContent=' (n = '+item.n+')';
+    left.appendChild(strong); left.appendChild(badge);
+    var val=document.createElement('span'); val.className='ck-val'; val.textContent=pct;
+    meta.appendChild(left); meta.appendChild(val);
+    var track=document.createElement('div'); track.className='ck-track';
+    var fill=document.createElement('div'); fill.className='ck-fill risk-'+item.risk; fill.style.width=((item.rate/55)*100)+'%';
+    track.appendChild(fill);
+    row.appendChild(meta); row.appendChild(track);
+    ckEl.appendChild(row);
+  });
+}
 
 // Simulasi kapasitas alert — tiga titik hasil simulasi asli (Random Forest, populasi penuh)
 var alertData=[
